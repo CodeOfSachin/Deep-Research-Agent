@@ -8,6 +8,8 @@ This module implements the scoping phase of the research workflow, where we:
 The workflow uses structured output to make deterministic decisions about 
 whether sufficient context exists to proceed with research.
 """
+import os
+gpt_model = os.environ["OPENAI_CHAT_MODEL"]
 
 from datetime import datetime
 from typing_extensions import Literal
@@ -30,7 +32,7 @@ def get_today_str() -> str:
 
 # Initialize model
 model = init_chat_model(
-    model="groq:openai/gpt-oss-20b",
+    model=gpt_model,
     temperature=0.0
 )
 
@@ -93,7 +95,6 @@ def write_research_brief(state: AgentState):
     }
 
 # Graph Construction
-
 # Build the scoping workflow
 deep_researcher_builder = StateGraph(AgentState, input_schema=AgentInputState)
 
@@ -101,9 +102,9 @@ deep_researcher_builder = StateGraph(AgentState, input_schema=AgentInputState)
 deep_researcher_builder.add_node("clarify_with_user", clarify_with_user)
 deep_researcher_builder.add_node("write_research_brief", write_research_brief)
 
-# Add workflow wdges
+# Add workflow edges
 deep_researcher_builder.add_edge(START, "clarify_with_user")
 deep_researcher_builder.add_edge("write_research_brief", END)
 
-# Compile the workflow
+# Compile the workflow 
 scope_research = deep_researcher_builder.compile()
