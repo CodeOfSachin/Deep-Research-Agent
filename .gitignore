@@ -27,6 +27,13 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# .ipynb files
-scoping.ipynb
-2_research_agent.ipynb
+# Root-level research notebooks, sample documents and test output
+/*.ipynb
+/files/
+/answer_test.md
+
+# Original Python project being migrated to backend/
+/src/
+/.python-version
+/pyproject.toml
+/uv.lock
