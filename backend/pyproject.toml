@@ -19,6 +19,7 @@ dependencies = [
     "langchain-tavily>=0.2.18",
     "langgraph>=1.2.22",
     "pydantic>=2.14.3",
+    "python-dotenv>=1.2.4",
     "rich>=15.0.0",
     "tavily-python>=0.8.5",
     "uvicorn>=0.58.0",
