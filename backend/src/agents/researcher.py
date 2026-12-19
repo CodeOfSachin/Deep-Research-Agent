@@ -9,7 +9,7 @@ from src.core.config import (
 from src.models.researcher_state import ResearcherState
 from src.tools.tavily import tavily_search, SearchError
 from src.tools.reflection import think_tool
-from backend.src.llm.models import researcher_model, compress_model
+from src.llm.models import researcher_model, compress_model
 from src.utils.helpers import get_today_str
 from src.prompts.researcher import (
     research_agent_prompt,
