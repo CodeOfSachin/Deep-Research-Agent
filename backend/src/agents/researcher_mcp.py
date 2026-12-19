@@ -10,7 +10,7 @@ from langchain_core.messages import (
 from src.models.researcher_state import ResearcherState
 from src.tools.mcp import get_mcp_client
 from src.tools.reflection import think_tool
-from src.llm.model import researcher_model, compress_model
+from src.llm.models import researcher_model, compress_model
 from src.prompts.researcher import (
     research_agent_prompt_with_mcp, 
     compress_research_human_message, 

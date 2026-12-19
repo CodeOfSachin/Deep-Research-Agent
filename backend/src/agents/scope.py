@@ -7,7 +7,7 @@ from langgraph.graph import END
 
 from src.prompts.scope import clarify_with_user_instructions, transform_messages_into_research_topic_prompt
 
-from src.llm.model import scope_model
+from backend.src.llm.models import scope_model
 
 from src.models.agent_state import AgentState
 from src.models.schemas import ClarifyWithUser, ResearchQuestion
