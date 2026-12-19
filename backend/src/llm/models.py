@@ -22,3 +22,8 @@ compress_model = init_chat_model(
 supervisor_model = init_chat_model(
     model=OPENAI_CHAT_MODEL
 )
+
+writer_model = init_chat_model(
+    model=OPENAI_CHAT_MODEL,
+    max_tokens=MAX_TOKENS
+)
