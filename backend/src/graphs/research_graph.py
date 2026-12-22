@@ -2,13 +2,11 @@ from langgraph.graph import StateGraph, START, END
 
 from src.models.agent_state import AgentState, AgentInputState
 from src.agents.scope import clarify_with_user, write_research_brief
-from src.graphs.supervisor_graph import supervisor_graph
+from src.graphs.supervisor_graph import supervisor_agent
 from src.agents.report_writer import final_report_generation
 
 
-def deep_research_builder(checkpointer=None):
-    supervisor_agent = supervisor_graph(checkpointer=checkpointer)
-
+def build_research_graph(checkpointer=None):
     deep_research_builder = StateGraph(AgentState, input_schema=AgentInputState)
 
     deep_research_builder.add_node("clarify_with_user", clarify_with_user)
@@ -21,4 +19,4 @@ def deep_research_builder(checkpointer=None):
     deep_research_builder.add_edge("supervisor_subgraph", "final_report_generation")
     deep_research_builder.add_edge("final_report_generation", END)
 
-    return deep_research_builder.compile()
+    return deep_research_builder.compile(checkpointer=checkpointer)

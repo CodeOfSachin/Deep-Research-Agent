@@ -3,7 +3,7 @@ from src.core.config import OPENAI_CHAT_MODEL, MAX_TOKENS
 
 scope_model = init_chat_model(
     model=OPENAI_CHAT_MODEL,
-    temperature=0.0
+    # temperature=0,
 )
 
 researcher_model = init_chat_model(

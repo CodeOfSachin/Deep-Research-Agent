@@ -11,3 +11,5 @@ def supervisor_graph(checkpointer=None):
     supervisor_builder.add_edge(START, "supervisor")
 
     return supervisor_builder.compile(checkpointer=checkpointer)
+
+supervisor_agent = supervisor_graph()

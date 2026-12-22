@@ -2,7 +2,7 @@ from typing_extensions import List
 
 from langchain_core.messages import HumanMessage
 
-from backend.src.llm.models import summarization_model
+from src.llm.models import summarization_model
 from src.models.schemas import Summary
 from src.utils.helpers import get_today_str
 from src.prompts.researcher import summarize_webpage_prompt
