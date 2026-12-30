@@ -1,3 +1,5 @@
+"""FastAPI Application Initialization Module or Application Entry Point"""
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -7,14 +9,11 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"]
+    allow_origins=[],  # Specifies which frontend origins are allowed to access the backend
+    allow_credentials=True,  # Allows credentials such as cookies and authentication-related browser credentials
+    allow_methods=["*"],  # Allows all HTTP methods, such as GET, POST, PUT, DELETE, and PATCH
+    allow_headers=["*"]  # Allows all request headers
 )
 
+# Register all API endpoint to app
 app.include_router(research_router)
-
-# @app.get("/")
-# async def root():
-#     return {"message": "Hello World!"}
