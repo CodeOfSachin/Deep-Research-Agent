@@ -31,14 +31,3 @@ Thumbs.db
 /*.ipynb
 /files/
 /answer_test.md
-
-# Original Python project being migrated to backend/
-/src/
-/.python-version
-/pyproject.toml
-/uv.lock
-
-
-frontend
-
-question_examples.md
